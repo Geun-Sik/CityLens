@@ -1,0 +1,23 @@
+version: 2
+sources:
+  - name: city_stage
+    schema: stage
+    tables:
+      - name: boundary
+      - name: metrics
+      - name: traffic_h3
+models:
+  - name: fct_city
+    columns:
+      - name: code
+        data_tests: [not_null, unique]
+      - name: population
+        data_tests: [not_null]
+      - name: stores
+        data_tests: [not_null]
+      - name: trades
+        data_tests: [not_null]
+  - name: fct_traffic_h3
+    columns:
+      - name: cell
+        data_tests: [not_null, unique]

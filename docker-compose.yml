@@ -1,0 +1,44 @@
+name: citylens
+services:
+  api:
+    image: citylens-api
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    command: ["uvicorn","app.api:app","--host","0.0.0.0","--port","8000"]
+    environment:
+      CITYLENS_DSN: postgresql://citylens_reader:${CITYLENS_READ_PASSWORD:?set password}@realestatehub-db-1/citylens
+    volumes:
+      - ./app:/srv/app:ro
+      - ./frontend:/srv/frontend:ro
+    networks:
+      database:
+      public_edge:
+        aliases: [citylens-private-api]
+    ports: ["127.0.0.1:8098:8000"]
+    restart: unless-stopped
+    mem_limit: 192m
+  public_proxy:
+    image: nginx:stable-alpine
+    user: "101:101"
+    entrypoint: ["nginx","-g","daemon off;"]
+    networks:
+      public_edge:
+        aliases: [citylens-public]
+    volumes:
+      - ./deployment/nginx-public.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend:/var/www/citylens:ro
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=0700,size=96m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    restart: unless-stopped
+networks:
+  database:
+    external: true
+    name: realestatehub_default
+  public_edge:
+    external: true
+    name: marketatlas_public_edge

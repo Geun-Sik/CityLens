@@ -1,0 +1,1 @@
+select * from {{ ref('fct_traffic_h3') }} where links<1 or measured_links>links or road_km<=0

@@ -1,0 +1,1 @@
+select * from {{ source('city_stage','traffic_h3') }}

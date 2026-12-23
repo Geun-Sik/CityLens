@@ -1,0 +1,10 @@
+.env
+.git
+.idea
+data
+dbt
+dags
+evidence
+tests
+scripts
+__pycache__

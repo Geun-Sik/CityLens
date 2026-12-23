@@ -1,0 +1,12 @@
+citylens:
+  target: build
+  outputs:
+    build:
+      type: postgres
+      host: "{{ env_var('CITY_DB_HOST') }}"
+      port: 5432
+      user: "{{ env_var('CITY_DB_USER') }}"
+      password: "{{ env_var('CITY_DB_PASSWORD') }}"
+      dbname: citylens
+      schema: build
+      threads: 1

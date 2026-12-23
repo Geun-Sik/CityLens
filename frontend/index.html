@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091827"><title>CityLens | 도시 데이터 통합 분석</title><link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=2"><script defer src="vendor/maplibre-gl.js"></script><script defer src="vendor/leaflet.js"></script><script defer src="app.js?v=2"></script></head>
+<body><header><div class="brand"><a href="https://gsleelab.com/">GS LEE LAB</a><span> / 06 · URBAN INTELLIGENCE</span></div><div class="hero"><div><div class="eyebrow">FOUR SOURCES. ONE GEOGRAPHY.</div><h1>City<span>Lens</span><small>전국 도시 데이터 통합 분석 플랫폼</small></h1><p>인구 · 상권 · 주거 · 고속도로를 하나의 공간 모델에서 비교합니다.</p></div><div id="state" class="status">● 데이터 연결 중</div></div></header>
+<main>
+<section id="kpis" class="kpis" aria-label="데이터 범위">
+<article><label>통합 분석권역</label><strong id="areas">—</strong><small id="areaNote">공통 공간 모델</small></article>
+<article><label>주민등록 인구</label><strong id="pop">—</strong><small id="popDate">인구 기준월</small></article>
+<article><label>상가·상권 등록 점포</label><strong id="stores">—</strong><small id="storeDate">상권 기준일</small></article>
+<article><label>아파트 유효 거래</label><strong id="trades">—</strong><small id="estateDate">계약월</small></article>
+<article><label>고속도로 관측 링크</label><strong id="links">—</strong><small id="trafficDate">교통 관측시각</small></article>
+</section>
+<section class="workspace">
+<div class="panel mapPanel"><div class="panelHead"><div><div class="eyebrow">01 / EXPLORE</div><h2>전국 도시 단면도</h2></div><div class="seg"><button id="cityMode" class="active">도시권역</button><button id="h3Mode">교통 H3</button><button id="toggle3d">2D</button><button id="reset">전국</button></div></div>
+<div class="filters"><label>색상 지표<select id="colorMetric"></select></label><label>높이 지표<select id="heightMetric"></select></label><label>지역<select id="province"><option value="">전국</option></select></label></div>
+<div id="map" aria-label="도시 지도"><div id="mapMessage">지도를 준비 중입니다.</div></div><div class="mapLegend"><span id="legendText">색상 지표</span><span class="ramp"></span><span id="legendMax">—</span><span id="mapHint">높이는 시각적 비교용 선형 환산</span></div>
+</div><aside class="panel detail"><div class="eyebrow">02 / DISTRICT PROFILE</div><h2 id="districtName">지역을 선택하세요</h2><div id="districtMeta" class="muted">지도나 순위에서 선택</div><div id="profile" class="profile"></div><h3>지표별 전국 상대 순위</h3><div id="percentile"></div><h3>생활 관련 상가 구성</h3><div id="amenities"></div><div class="detailFoot" id="detailFoot">교통은 방향별 고속도로 링크만 포함합니다.</div></aside>
+</section>
+<section class="lower"><div class="panel compare"><div class="panelHead"><div><div class="eyebrow">03 / COMPARE</div><h2>두 지역 비교</h2></div></div><div class="selects"><select id="compareA" aria-label="첫 지역"></select><select id="compareB" aria-label="둘째 지역"></select></div><div id="comparison"></div></div><div class="panel ranking"><div class="eyebrow">04 / RANKING</div><h2 id="rankTitle">지표별 순위</h2><div id="rank"></div></div></section>
+<section class="panel lineage"><div class="eyebrow">05 / DATA ENGINEERING</div><h2>수집부터 검증된 서비스까지</h2><div class="flow"><span>공공 원천 4종</span><b>→</b><span>Airflow ETL</span><b>→</b><span>PostGIS · H3</span><b>→</b><span>dbt 품질 검사</span><b>→</b><span>원자적 공개 마트</span></div><div class="sourceGrid" id="sources"></div><p>2025 SGIS 경계와 2026-06 인구를 기준으로 지역 단위를 고정했습니다. 인천 중·동구는 통합권, 서구는 분구 전 권역, 화성시는 4개 신설구를 합산합니다. 광주·전남은 개편 전 분석 지리로 표시합니다. 서로 다른 기준일의 데이터는 동시점 인과관계가 아니며, 상가 지표는 생활편의의 참고 지표이지 실제 접근성이 아닙니다. 고속도로 지표는 방향별 링크만 포함하고 주택 가격은 소득을 반영한 구매력 지표가 아닙니다.</p></section>
+<footer><a href="https://gsleelab.com/">GS Lee Lab</a> · <a href="https://market.gsleelab.com/">MarketAtlas</a> · <a href="https://gsleelab.com/population/">Population Atlas</a> · <a href="https://gsleelab.com/realestate/">RealEstateHub</a> · <a href="https://gsleelab.com/trafficflow/">TrafficFlow</a></footer>
+</main></body></html>

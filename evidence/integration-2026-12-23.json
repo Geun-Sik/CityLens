@@ -1,0 +1,122 @@
+{
+  "validated_at": "2026-12-23T08:07:27.8213354Z",
+  "airflow_verification_run": "citylens-verification-20261223",
+  "airflow_state": "success",
+  "failed_upstream_test": "prior published snapshot retained",
+  "read_only_role": {
+    "stage_access": false,
+    "stage_table_read": false,
+    "mart_read": true
+  },
+  "meta": {
+    "run_id": "20261223T080609-ef0fbe38",
+    "published_at": "2026-12-23T17:06:20.594716+09:00",
+    "metadata": {
+      "estate": {
+        "month": "202611",
+        "active": 33798,
+        "cancelled": 929,
+        "districts": 256,
+        "observed_at": "2026-12-23T14:56:17.795172+09:00",
+        "source_hash": "d08d727b8812a6ca18d5dd42b349242718574455833dd894610ff7a35e3d3adc"
+      },
+      "market": {
+        "stores": 2753778,
+        "snapshot": "2026-09-30",
+        "amenities": 1708129,
+        "districts": 256,
+        "source_hashes": {
+          "all": "7c31a0d5c9554ed734c5578746ca43a38634fff151f6994643a709cf0b805fa7",
+          "food": "2700fa1dd94270626f4957ce28bb5f2916f76668076b0e74c2c7e13dfc799a65",
+          "retail": "d45a632550157f0457c11f729c9f62a35d52f14920445a7ea8418f600207e681",
+          "medical": "bea826d28bf6b33619871ca4f6d521c5dabe95314dfceff8a6c039c6fbcf79f4",
+          "education": "0a341597c10a489ce16cf60d55df3bec8508c07712c5f38dfb57f69562b578dd"
+        }
+      },
+      "method": "2025/2026-06 common geography; no population disaggregation; source dates differ",
+      "traffic": {
+        "h3_cells": 3172,
+        "h3_links": 29420,
+        "clipped_km": 13805.96,
+        "clipped_pct": 99.66,
+        "geometry_km": 13853.63,
+        "observed_at": "2026-12-23T16:55:00+09:00",
+        "source_hash": "d3439af715d234623593d407e1b7848214a90f77ea90d716237f13ed0ca70dc5",
+        "source_links": 29420,
+        "observed_links": 27995,
+        "regions_with_roads": 189
+      },
+      "population": {
+        "month": "2026-06",
+        "total": 51091769,
+        "boundary": "SGIS 2025"
+      },
+      "analysis_regions": 251,
+      "source_districts": 256
+    }
+  },
+  "checked_public_totals": {
+    "population": 51091769.0,
+    "stores": 2753778.0,
+    "active_trades": 33798.0,
+    "region_features": 251,
+    "h3": 3172
+  },
+  "dbt_nodes": [
+    {
+      "node": "model.citylens.fct_city",
+      "status": "success"
+    },
+    {
+      "node": "model.citylens.fct_traffic_h3",
+      "status": "success"
+    },
+    {
+      "node": "test.citylens.complete_regions",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.not_null_fct_city_code.3671dcdfce",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.not_null_fct_city_population.58c70caf1e",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.not_null_fct_city_stores.43a2b3de8c",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.not_null_fct_city_trades.ade6893123",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.unique_fct_city_code.989bd31ce8",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.valid_city",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.not_null_fct_traffic_h3_cell.9b84fdc021",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.unique_fct_traffic_h3_cell.c4577fe328",
+      "status": "pass"
+    },
+    {
+      "node": "test.citylens.valid_h3",
+      "status": "pass"
+    }
+  ],
+  "blocked_paths": [
+    ".env",
+    "docs",
+    "api/health",
+    "data/population.csv",
+    "openapi.json"
+  ]
+}
